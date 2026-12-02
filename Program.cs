@@ -2,30 +2,26 @@
 
 class Program
 {
-    enum Days
-    {
-        Понедельник = 1,
-        Вторник = 2,
-        Среда = 3,
-        Четверг = 4,
-        Пятница = 5,
-        Суббота = 6,
-        Воскресенье = 7
-    }
-
     static void Main(string[] args)
     {
-        Console.Write("Введите номер дня недели (1-7): ");
-        int number = Convert.ToInt32(Console.ReadLine());
-
-        if (number >= 1 && number <= 7)
+        string[] toys =
         {
-            Days day = (Days)number;
-            Console.WriteLine("День недели: " + day);
-        }
-        else
+            "Hello Kitty",
+            "Lego",
+            "Barbie doll",
+            "Teddy bear",
+            "Hello Kitty",
+            "Car",
+            "Barbie doll"
+        };
+        int bag = 0;
+        foreach (string toy in toys)
         {
-            Console.WriteLine("Неверный номер дня недели!");
+            if (toy == "Hello Kitty" || toy == "Barbie doll")
+            {
+                bag++;
+            }
         }
+        Console.WriteLine("Количество кукол в сумке: " + bag);
     }
 }
