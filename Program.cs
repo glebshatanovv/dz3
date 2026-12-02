@@ -1,29 +1,31 @@
 ﻿using System;
+
 class Program
 {
+    enum Days
+    {
+        Понедельник = 1,
+        Вторник = 2,
+        Среда = 3,
+        Четверг = 4,
+        Пятница = 5,
+        Суббота = 6,
+        Воскресенье = 7
+    }
+
     static void Main(string[] args)
     {
-        int[] numbers = new int[10];
-        for (int i = 0; i < 10; i++)
-        {
-            Console.Write("Введите число: ");
-            numbers[i] = Convert.ToInt32(Console.ReadLine());
-        }
-        bool ordered = true;
-        for (int i = 1; i < 10; i++)
-        {
-            if (numbers[i] <= numbers[i - 1])
-            {
-                ordered = false;
-                Console.WriteLine("Последовательность не упорядочена.");
-                Console.WriteLine("Порядковый номер первого числа, нарушающего последовательность: " + (i + 1));
+        Console.Write("Введите номер дня недели (1-7): ");
+        int number = Convert.ToInt32(Console.ReadLine());
 
-                break;
-            }
-        }
-        if (ordered)
+        if (number >= 1 && number <= 7)
         {
-            Console.WriteLine("Последовательность упорядочена по возрастанию.");
+            Days day = (Days)number;
+            Console.WriteLine("День недели: " + day);
+        }
+        else
+        {
+            Console.WriteLine("Неверный номер дня недели!");
         }
     }
 }
